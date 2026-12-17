@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff9f5;
+  --foreground: #3d2430;
+  --muted: #7a5766;
+  --card: #ffffff;
+  --blush: #fde8ee;
+  --rose: #e11d48;
+  --rose-soft: #f472b6;
+  --peach: #fcd5ce;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-playfair);
+  --font-handwriting: var(--font-caveat);
+  --font-script: var(--font-great-vibes);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 0.9s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes fadeUpBloom {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up-bloom {
+  animation: fadeUpBloom 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes boingBoing {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(4px) scale(1.07, 0.92);
+  }
+  35% {
+    transform: translateY(-18px) scale(0.94, 1.08);
+  }
+  52% {
+    transform: translateY(3px) scale(1.04, 0.96);
+  }
+  68% {
+    transform: translateY(-7px) scale(0.98, 1.03);
+  }
+  82% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.animate-boing {
+  animation: boingBoing 2.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes bottleShake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-8px, -3px) rotate(-11deg);
+  }
+  30% {
+    transform: translate(8px, 2px) rotate(11deg);
+  }
+  45% {
+    transform: translate(-7px, -4px) rotate(-9deg);
+  }
+  60% {
+    transform: translate(7px, 2px) rotate(9deg);
+  }
+  75% {
+    transform: translate(-4px, -2px) rotate(-5deg);
+  }
+  90% {
+    transform: translate(3px, 1px) rotate(4deg);
+  }
+}
+
+.animate-bottle-shake {
+  animation: bottleShake 0.65s ease-in-out infinite;
+  transform-origin: center 75%;
+}
+
+@keyframes wishTumble {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, -8px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(5px, -4px) rotate(14deg);
+  }
+  75% {
+    transform: translate(-3px, -10px) rotate(-8deg);
+  }
+}
+
+.animate-wish-tumble {
+  animation: wishTumble 0.36s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes wishEmerge {
+  0% {
+    transform: translateY(130px) scale(0.78);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translateY(55px) scale(0.95);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-20px) scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-34px) scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-wish-emerge {
+  animation: wishEmerge 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
