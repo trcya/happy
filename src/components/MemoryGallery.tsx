@@ -7,7 +7,6 @@ import { birthdayConfig, MemoryItem } from "@/data/birthday";
 
 export default function MemoryGallery() {
   const [selected, setSelected] = useState<MemoryItem | null>(null);
-  const [tab, setTab] = useState<"all" | "hasya" | "roblox">("all");
   const [noteIdx, setNoteIdx] = useState(0);
 
   const reasons = birthdayConfig.couple.reasonsILoveYou;
@@ -20,47 +19,22 @@ export default function MemoryGallery() {
 
   return (
     <section id="memories" className="mx-auto w-full max-w-6xl px-6 py-10 sm:py-14">
-      {/* Compact Header + Segmented Filter */}
-      <div className="flex flex-col items-center justify-between gap-4 border-b border-rose-200/70 pb-6 sm:flex-row">
-        <div className="text-center sm:text-left">
-          <h2 className="font-script text-5xl text-rose-600 sm:text-6xl">
-            Our Memories
-          </h2>
-          <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#7A5766]">
-            <Heart className="h-3.5 w-3.5 fill-rose-400 text-rose-400" />
-            <span>
-              Special Moments for {birthdayConfig.recipientName} • from{" "}
-              {birthdayConfig.senderName}
-            </span>
-          </p>
-        </div>
-
-        {/* Clean Segmented Control */}
-        <div className="inline-flex rounded-full border border-rose-200 bg-white/90 p-1 shadow-xs">
-          {[
-            { id: "all" as const, label: "Semua" },
-            { id: "hasya" as const, label: `${birthdayConfig.recipientName} 🤍` },
-            { id: "roblox" as const, label: "Roblox 🎮" },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                tab === item.id
-                  ? "bg-rose-500 text-white shadow-xs"
-                  : "text-[#6E4B5B] hover:text-rose-600"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+      {/* Compact Header */}
+      <div className="flex flex-col items-center border-b border-rose-200/70 pb-6 text-center">
+        <h2 className="font-script text-5xl text-rose-600 sm:text-6xl">
+          Our Memories
+        </h2>
+        <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#7A5766]">
+          <Heart className="h-3.5 w-3.5 fill-rose-400 text-rose-400" />
+          <span>
+            Special Moments for {birthdayConfig.recipientName} • from{" "}
+            {birthdayConfig.senderName}
+          </span>
+        </p>
       </div>
 
       {/* Section 1: Hasya Instax Strip (4-column neat portrait grid) */}
-      {tab === "all" || tab === "hasya" ? (
-        <div className="mt-10">
+      <div className="mt-10">
           <div className="mb-5 flex items-center gap-2">
             <span className="text-lg">🌸</span>
             <h3 className="font-serif text-xl font-bold text-[#3D2430]">
@@ -94,11 +68,9 @@ export default function MemoryGallery() {
             ))}
           </div>
         </div>
-      ) : null}
 
       {/* Section 2: Roblox Dates (3-column cute mini-window landscape grid) */}
-      {tab === "all" || tab === "roblox" ? (
-        <div className="mt-14">
+      <div className="mt-14">
           <div className="mb-5 flex items-center gap-2">
             <span className="text-lg">🎮</span>
             <h3 className="font-serif text-xl font-bold text-[#3D2430]">
@@ -137,17 +109,10 @@ export default function MemoryGallery() {
                     />
                   ) : null}
                 </div>
-
-                <div className="px-4 py-3.5">
-                  <p className="font-handwriting text-xl text-[#3D2430] sm:text-2xl">
-                    {photo.caption}
-                  </p>
-                </div>
               </button>
             ))}
           </div>
         </div>
-      ) : null}
 
       {/* Cute Sticky Note (Reasons I Love You) */}
       <div className="mx-auto mt-16 max-w-md">

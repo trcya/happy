@@ -163,7 +163,7 @@ export default function CountdownHero({
         >
           {isZero
             ? "It’s 22 December • 00:00 MYT ✨"
-            : "Tunggu sampai 22 Desember 00:00 waktu Selangor ya ✨"}
+            : "di tunggu ya sayang"}
         </p>
 
         {/* 2 Action Buttons (hidden during 00:00:00 pulse) */}

@@ -3,11 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import confetti from "canvas-confetti";
+import { Heart, MessageCircleHeart } from "lucide-react";
 import { birthdayConfig } from "@/data/birthday";
 
 export default function LoveLetter() {
   const letterRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
+  const [hasFinished, setHasFinished] = useState(false);
+  const [answer, setAnswer] = useState<"yes" | "think" | null>(null);
 
   // Combine greeting, paragraphs, closing, and signature into one continuous letter
   const segments = useMemo(() => {
@@ -53,7 +56,11 @@ export default function LoveLetter() {
       );
       // Finish typing at ~82% of total scroll so the full letter + "- David" is always visible
       const raw = window.scrollY / (totalScrollable * 0.82);
-      setProgress(Math.max(0.05, Math.min(1, raw)));
+      const next = Math.max(0.05, Math.min(1, raw));
+      setProgress(next);
+      if (next >= 0.98) {
+        setHasFinished(true);
+      }
     };
 
     const onScroll = () => {
@@ -72,7 +79,38 @@ export default function LoveLetter() {
     };
   }, []);
 
-  const visibleGlobalChars = Math.floor(progress * totalChars);
+  const visibleGlobalChars = hasFinished
+    ? totalChars
+    : Math.floor(progress * totalChars);
+
+  const handleAnswerYes = () => {
+    setAnswer("yes");
+    confetti({
+      particleCount: 90,
+      angle: 60,
+      spread: 65,
+      origin: { x: 0, y: 0.78 },
+      colors: ["#f43f5e", "#fb7185", "#fda4af", "#fde68a", "#ffffff"],
+    });
+    confetti({
+      particleCount: 90,
+      angle: 120,
+      spread: 65,
+      origin: { x: 1, y: 0.78 },
+      colors: ["#f43f5e", "#fb7185", "#fda4af", "#fde68a", "#ffffff"],
+    });
+  };
+
+  const buildWhatsappUrl = (message: string) => {
+    const cleanPhone = birthdayConfig.confession.whatsappNumber.replace(
+      /\D/g,
+      ""
+    );
+    const encoded = encodeURIComponent(message);
+    return cleanPhone
+      ? `https://wa.me/${cleanPhone}?text=${encoded}`
+      : `https://wa.me/?text=${encoded}`;
+  };
 
   return (
     <section
@@ -215,6 +253,90 @@ export default function LoveLetter() {
           );
         })}
       </div>
+
+      {/* Confession Answer Section (appears once letter finishes typing) */}
+      {hasFinished ? (
+        <div className="animate-fade-up-bloom mx-auto mt-14 max-w-xl rounded-3xl border border-rose-200/80 bg-white/90 p-7 text-center shadow-xl shadow-rose-100/70 backdrop-blur-xs sm:p-9">
+          {answer === null ? (
+            <>
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-500">
+                <Heart className="h-6 w-6 fill-rose-500" />
+              </div>
+              <p className="font-handwriting mt-4 text-3xl font-bold leading-snug text-[#3D2430] sm:text-4xl">
+                {birthdayConfig.confession.question}
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleAnswerYes}
+                  className="rounded-full bg-rose-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-300/60 transition hover:bg-rose-600 active:scale-95 cursor-pointer"
+                >
+                  {birthdayConfig.confession.yesLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAnswer("think")}
+                  className="rounded-full border border-rose-200 bg-white px-6 py-3 text-sm font-semibold text-[#6E4B5B] transition hover:border-rose-300 hover:bg-rose-50 active:scale-95 cursor-pointer"
+                >
+                  {birthdayConfig.confession.thinkLabel}
+                </button>
+              </div>
+            </>
+          ) : answer === "yes" ? (
+            <div className="animate-fade-up-bloom">
+              <div className="text-4xl">🤍✨</div>
+              <h3 className="mt-3 font-serif text-2xl font-bold text-rose-600 sm:text-3xl">
+                {birthdayConfig.confession.yesTitle}
+              </h3>
+              <p className="font-handwriting mt-3 text-2xl leading-relaxed text-[#4A2F3B] sm:text-3xl">
+                “{birthdayConfig.confession.yesMessage}”
+              </p>
+              <a
+                href={buildWhatsappUrl(
+                  birthdayConfig.confession.yesWhatsappText
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-600 active:scale-95"
+              >
+                <MessageCircleHeart className="h-4 w-4" />
+                Kirim Jawaban ke WhatsApp {birthdayConfig.senderName}
+              </a>
+            </div>
+          ) : (
+            <div className="animate-fade-up-bloom">
+              <div className="text-4xl">🌷</div>
+              <h3 className="mt-3 font-serif text-2xl font-bold text-[#3D2430] sm:text-3xl">
+                {birthdayConfig.confession.thinkTitle}
+              </h3>
+              <p className="font-handwriting mt-3 text-2xl leading-relaxed text-[#4A2F3B] sm:text-3xl">
+                “{birthdayConfig.confession.thinkMessage}”
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={buildWhatsappUrl(
+                    birthdayConfig.confession.thinkWhatsappText
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-rose-500 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-rose-300/60 transition hover:bg-rose-600 active:scale-95 sm:text-sm"
+                >
+                  <MessageCircleHeart className="h-4 w-4" />
+                  Kirim Pesan ke {birthdayConfig.senderName}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setAnswer(null)}
+                  className="rounded-full border border-rose-200 bg-white px-5 py-2.5 text-xs font-semibold text-[#6E4B5B] transition hover:bg-rose-50 cursor-pointer sm:text-sm"
+                >
+                  Kembali ke Pilihan
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -101,6 +101,25 @@ export const birthdayConfig = {
     signature: "- David",
   },
 
+  confession: {
+    // Opsional: isi nomor WhatsApp kamu tanpa '+' (contoh: "6281234567890")
+    // Jika dikosongkan, Hasya tetap bisa memilih kontak kamu langsung di WhatsApp.
+    whatsappNumber: "6281239780665",
+    question: "Jadi... mau nggak kita jalanin ini lebih dari sekadar teman?",
+    yesLabel: "Mau 🤍",
+    thinkLabel: "Pikir-pikir dulu",
+    yesTitle: "Makasih ya, Hasya! ✨",
+    yesMessage:
+      "Jujur ini bikin aku senyum-senyum sendiri. Can’t wait to make more memories together — dari jauh dulu, nanti suatu saat ketemu langsung 🤍",
+    yesWhatsappText:
+      "Hai David! Aku udah baca surat ulang tahunnya... dan iya, aku mau 🤍",
+    thinkTitle: "No pressure ya, Hasya 🤍",
+    thinkMessage:
+      "Nggak apa-apa banget kok, take your time! Aku tetap senang banget bisa kenal dekat dan ngerayain ulang tahun kamu hari ini ✨",
+    thinkWhatsappText:
+      "Hai David! Makasih banyak ya buat web dan surat ulang tahunnya. Aku baca dan pikirin pelan-pelan dulu ya ✨",
+  },
+
   memories: [
     {
       id: "hasya-1",
