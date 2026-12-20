@@ -37,15 +37,14 @@ export const birthdayConfig = {
   birthdayDate: "22 Desember",
 
   couple: {
-    // Ubah ke tanggal jadian kalian (format: YYYY-MM-DDTHH:mm:ss+08:00)
-    anniversaryDate: "2024-06-15T00:00:00+08:00",
+    // Daftar catatan manis alasan kamu mengagumi / suka sama Hasya
     reasonsILoveYou: [
-      "Senyum kamu yang selalu berhasil bikin capekku langsung hilang.",
+      "Senyum kamu yang selalu berhasil bikin hariku langsung lebih baik.",
       "Cara kamu perhatian sama hal-hal kecil yang sering orang lain lewati.",
       "Obrolan random kita yang selalu nyambung sampai lupa waktu.",
       "Ketawa kamu yang nular dan selalu bikin suasana jadi hangat.",
-      "Sabar dan lembutnya kamu saat aku lagi banyak pikiran.",
-      "Every ordinary day feels like my favorite memory whenever I'm with you.",
+      "Main Roblox bareng kamu selalu jadi bagian favorit di hariku.",
+      "Every time I talk to you, my day automatically feels a little brighter.",
     ],
   },
 
@@ -75,14 +74,9 @@ export const birthdayConfig = {
   },
 
   music: {
-    title: "Our Little Melody",
-    artist: "Music Box Edition",
-    /**
-     * Jika ingin pakai lagu MP3 sendiri, taruh file di public/music/song.mp3
-     * dan ubah audioSrc menjadi "/music/song.mp3".
-     * Jika kosong (""), website otomatis memutar melodi kotak musik romantis!
-     */
-    audioSrc: "",
+    title: "Besok Kita Pergi Makan",
+    artist: "Sal Priadi",
+    audioSrc: "/music/besok-kita-pergi-makan.ogg",
   },
 
   cake: {
@@ -90,7 +84,7 @@ export const birthdayConfig = {
     sectionSubtitle:
       "Pejamkan mata sebentar, buat satu harapan terbaikmu tahun ini, lalu klik tombol di bawah untuk meniup lilinnya.",
     wishMessage:
-      "Semoga semua hal baik yang kamu impikan pelan-pelan jadi nyata, dan semoga aku selalu ada di setiap langkahmu. Happy birthday, love! 🤍",
+      "Semoga semua hal baik yang kamu impikan pelan-pelan jadi nyata, dan semoga kita bisa terus bikin banyak momen seru bareng. Happy birthday, Hasya! 🤍",
   },
 
   loveLetter: {
@@ -98,12 +92,12 @@ export const birthdayConfig = {
     sectionSubtitle: "Klik amplopnya untuk membuka pesan kecil dariku.",
     greeting: "Dear Hasya,",
     paragraphs: [
-      "Happy birthday! Terima kasih sudah hadir dan jadi bagian paling hangat di hidupku sejauh ini. Nggak kerasa ya, sudah banyak banget momen yang kita lewati bareng—dari hal-hal kecil yang receh sampai hari-hari yang bikin kita tumbuh bareng.",
-      "Aku selalu kagum sama cara kamu menghadapi banyak hal, cara kamu peduli sama orang-orang di sekitarmu, dan senyum kamu yang entah kenapa selalu berhasil bikin capekku hilang.",
-      "Di umur yang baru ini, aku cuma berharap kamu selalu sehat, selalu dikelilingi hal-hal baik, dan nggak pernah lupa kalau kamu sangat berharga dan dicintai.",
-      "Thank you for being you. Here’s to more late-night talks, random dates, and countless memories together.",
+      "Happy birthday! Terima kasih sudah jadi seseorang yang kehadirannya selalu bikin hari-hariku terasa lebih hangat dan berwarna. Jujur, aku bersyukur banget bisa kenal dan dekat sama kamu sejauh ini.",
+      "Aku selalu kagum sama cara kamu menghadapi banyak hal, cara kamu peduli sama orang-orang di sekitarmu, dan senyum kamu yang entah kenapa selalu berhasil bikin capekku hilang—termasuk waktu kita ngobrol atau mabar Roblox bareng.",
+      "Di umur yang baru ini, aku cuma berharap kamu selalu sehat, selalu dikelilingi hal-hal baik, dan nggak pernah lupa kalau kamu sangat berharga.",
+      "Dan di hari spesialmu ini, aku juga mau jujur tentang satu hal yang udah lama aku simpan: aku suka sama kamu, Hasya. Aku pengen bisa terus ada di dekatmu, mengenal kamu lebih jauh, dan kalau kamu juga nyaman—aku pengen kita melangkah lebih dari sekadar teman.",
     ],
-    closing: "With all my love,",
+    closing: "Semoga hari ini sehangat senyummu,",
     signature: "- David",
   },
 
@@ -113,10 +107,10 @@ export const birthdayConfig = {
       category: "hasya",
       title: "My Favorite Girl",
       date: "Hasya",
-      caption: "Mirror selfie yang selalu bikin senyum",
+      caption: "Selalu manis setiap saat 🤍",
       story:
-        "Salah satu foto favoritku dari kamu. Entah kenapa tiap lihat foto ini selalu langsung keingat betapa manisnya kamu.",
-      image: "/icons/hasya.png",
+        "Salah satu foto favoritku dari kamu. Entah kenapa tiap lihat foto ini selalu langsung bikin senyum sendiri.",
+      image: "/images/hasya1.webp",
       gradient: "from-rose-200 via-pink-100 to-amber-100",
       emoji: "🤍",
       rotation: "-rotate-2",
@@ -126,9 +120,10 @@ export const birthdayConfig = {
       category: "hasya",
       title: "Pretty Smile",
       date: "Hasya",
-      caption: "Taruh foto Hasya di public/images/hasya-2.jpg",
+      caption: "Senyum yang bikin tenang 🌸",
       story:
-        "Senyum kamu yang selalu bikin hariku terasa lebih ringan dan hangat.",
+        "Senyum kamu yang selalu berhasil bikin hariku terasa lebih ringan dan hangat, bahkan dari jauh.",
+      image: "/images/hasya2.webp",
       gradient: "from-pink-200 via-rose-100 to-amber-50",
       emoji: "🌸",
       rotation: "rotate-2",
@@ -138,21 +133,36 @@ export const birthdayConfig = {
       category: "hasya",
       title: "Cutest Moments",
       date: "Hasya",
-      caption: "Taruh foto Hasya di public/images/hasya-3.jpg",
+      caption: "Momen gemasnya Hasya ✨",
       story:
-        "Momen-momen random kamu yang selalu sukses bikin aku makin sayang setiap hari.",
+        "Momen-momen random kamu yang selalu sukses bikin aku senyum sendiri tiap kali lihat.",
+      image: "/images/hasya3.jpg",
       gradient: "from-amber-100 via-rose-100 to-pink-200",
       emoji: "✨",
       rotation: "-rotate-1",
     },
     {
+      id: "hasya-4",
+      category: "hasya",
+      title: "Always Gorgeous",
+      date: "Hasya",
+      caption: "My prettiest view 💕",
+      story:
+        "Cantik terus ya, semoga kamu selalu tahu betapa spesialnya kamu.",
+      image: "/images/hasya4.jpg",
+      gradient: "from-rose-100 via-amber-50 to-pink-200",
+      emoji: "💕",
+      rotation: "rotate-1",
+    },
+    {
       id: "roblox-1",
       category: "roblox",
-      title: "Roblox Date #1",
+      title: "Roblox Time #1",
       date: "Roblox Together",
-      caption: "Main Roblox bareng sampai lupa waktu",
+      caption: "Main Roblox bareng sampai lupa waktu 🎮",
       story:
-        "Taruh screenshot Roblox kalian di public/images/roblox-1.jpg. Jalan-jalan di map bareng kamu rasanya selalu kayak date beneran!",
+        "Salah satu momen paling seru itu waktu jalan-jalan dan eksplor map Roblox bareng kamu!",
+      image: "/images/roblox1.webp",
       gradient: "from-purple-200 via-pink-100 to-rose-100",
       emoji: "🎮",
       rotation: "rotate-2",
@@ -160,11 +170,12 @@ export const birthdayConfig = {
     {
       id: "roblox-2",
       category: "roblox",
-      title: "Matching Avatars",
+      title: "Matching Moments",
       date: "Roblox Together",
-      caption: "Avatar kita yang paling gemas",
+      caption: "Seru-seruan bareng di Roblox 🕹️",
       story:
-        "Taruh screenshot Roblox kalian di public/images/roblox-2.jpg. Foto bareng di Roblox sebelum lanjut main map berikutnya.",
+        "Foto bareng dulu di Roblox sebelum lanjut eksplor map berikutnya sama kamu.",
+      image: "/images/roblox2.webp",
       gradient: "from-rose-100 via-purple-100 to-pink-200",
       emoji: "🕹️",
       rotation: "-rotate-2",
@@ -174,9 +185,10 @@ export const birthdayConfig = {
       category: "roblox",
       title: "Late Night Roblox",
       date: "Roblox Together",
-      caption: "Mabar malam sambil cerita & ketawa",
+      caption: "Mabar malam sambil cerita & ketawa 🌙",
       story:
-        "Taruh screenshot Roblox kalian di public/images/roblox-3.jpg. Bagian paling seru bukan cuma gamenya, tapi ngobrolnya sama kamu.",
+        "Bagian paling seru bukan cuma gamenya, tapi ngobrol dan ketawa bareng kamu meski lagi LDR.",
+      image: "/images/roblox3.webp",
       gradient: "from-pink-100 via-amber-100 to-rose-200",
       emoji: "🌙",
       rotation: "rotate-1",
@@ -284,24 +296,24 @@ export const birthdayConfig = {
     },
     {
       id: "w4",
-      title: "More Dates Together",
-      emoji: "🍓",
+      title: "Finally Meet Soon",
+      emoji: "✈️",
       message:
-        "Semoga tahun ini kita punya lebih banyak waktu buat jalan bareng, makan enak, ketawa hal-hal receh, dan bikin kenangan baru.",
+        "Meski sekarang kita lagi dipisahkan jarak, semoga suatu saat kita bisa segera ketemu langsung dan menebus semua rindu yang selama ini cuma lewat layar.",
     },
     {
       id: "w5",
-      title: "Never Alone",
+      title: "Always Here for You",
       emoji: "🌙",
       message:
-        "Kalau lagi capek atau harinya berat, ingat ya kamu selalu punya aku buat cerita, bersandar, dan pulang.",
+        "Kalau kamu lagi capek atau butuh teman cerita, ingat ya aku selalu siap dengerin kamu kapan aja.",
     },
     {
       id: "w6",
       title: "Special Birthday Wish",
       emoji: "🎂",
       message:
-        "Happy birthday, Hasya! May this year be your brightest, gentlest, and happiest chapter yet. Love you always — David.",
+        "Happy birthday, Hasya! Wishing you the brightest, gentlest, and happiest chapter yet. Glad I get to celebrate this day with you — David.",
     },
   ],
 };

@@ -400,15 +400,20 @@ export default function SymbolFireworks({
     launchFinaleRef.current = () => {
       computeNameTargets();
       const baseTime = now || performance.now();
+      // Multi-wave celebratory salvo surrounding "Hasya"
       [
-        [0.16, 0.24],
-        [0.84, 0.22],
-      ].forEach(([fx, fy], i) => {
+        { delay: 0, x: 0.16, y: 0.24, kind: "willow" as BurstType },
+        { delay: 110, x: 0.84, y: 0.22, kind: "peony" as BurstType },
+        { delay: 260, x: 0.28, y: 0.16, kind: "chrys" as BurstType },
+        { delay: 380, x: 0.72, y: 0.16, kind: "ring" as BurstType },
+        { delay: 1500, x: 0.18, y: 0.32, kind: "crackle" as BurstType },
+        { delay: 1650, x: 0.82, y: 0.3, kind: "willow" as BurstType },
+      ].forEach((shot) => {
         queue.push({
-          at: baseTime + i * 120,
-          x: W * fx,
-          y: H * fy,
-          kind: TYPES[(i * 2 + 1) % TYPES.length],
+          at: baseTime + shot.delay,
+          x: W * shot.x,
+          y: H * shot.y,
+          kind: shot.kind,
         });
       });
       queue.push({
@@ -416,7 +421,7 @@ export default function SymbolFireworks({
         x: W * 0.5,
         y: H * 0.45,
         kind: "name",
-        hold: 3.0,
+        hold: 3.1,
       });
     };
 

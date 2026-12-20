@@ -36,19 +36,23 @@ const MELODY: Array<[number, number]> = [
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(0.7);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const noteIndexRef = useRef(0);
   const mutedRef = useRef(false);
+  const volumeRef = useRef(0.7);
 
   useEffect(() => {
     mutedRef.current = isMuted;
+    volumeRef.current = volume;
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
+      audioRef.current.volume = volume;
     }
-  }, [isMuted]);
+  }, [isMuted, volume]);
 
   const stopSynth = () => {
     if (timerRef.current) {
@@ -71,8 +75,9 @@ export default function MusicPlayer() {
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
 
+      const peakGain = Math.max(0.002, 0.08 * volumeRef.current);
       gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(peakGain, ctx.currentTime + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + duration);
 
       osc.connect(gain);
@@ -86,7 +91,30 @@ export default function MusicPlayer() {
   };
 
   useEffect(() => {
+    const customSrc = birthdayConfig.music.audioSrc;
+    const audio = audioRef.current;
+    if (!customSrc || !audio) return;
+
+    // Try auto-playing on mount (if browser allows after prior click), otherwise start on first tap
+    const tryPlay = () => {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    };
+
+    tryPlay();
+
+    const onFirstInteraction = () => {
+      if (audio.paused) {
+        tryPlay();
+      }
+      window.removeEventListener("pointerdown", onFirstInteraction);
+    };
+
+    window.addEventListener("pointerdown", onFirstInteraction, { once: true });
     return () => {
+      window.removeEventListener("pointerdown", onFirstInteraction);
       stopSynth();
       if (ctxRef.current) {
         ctxRef.current.close().catch(() => {});
@@ -135,7 +163,7 @@ export default function MusicPlayer() {
           ref={audioRef}
           src={birthdayConfig.music.audioSrc}
           loop
-          preload="none"
+          preload="auto"
         />
       ) : null}
 
@@ -176,12 +204,29 @@ export default function MusicPlayer() {
           aria-label={isMuted ? "Unmute music" : "Mute music"}
           className="flex h-8 w-8 items-center justify-center rounded-full text-[#7A5766] transition hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
         >
-          {isMuted ? (
+          {isMuted || volume === 0 ? (
             <VolumeX className="h-4 w-4" />
           ) : (
             <Volume2 className="h-4 w-4" />
           )}
         </button>
+
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.02"
+          value={isMuted ? 0 : volume}
+          onChange={(e) => {
+            const nextVol = parseFloat(e.target.value);
+            setVolume(nextVol);
+            if (nextVol > 0 && isMuted) {
+              setIsMuted(false);
+            }
+          }}
+          aria-label="Volume lagu"
+          className="h-1.5 w-16 cursor-pointer accent-rose-500 sm:w-20"
+        />
       </div>
     </div>
   );

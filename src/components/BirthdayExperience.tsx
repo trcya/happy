@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import confetti from "canvas-confetti";
 import { ArrowLeft } from "lucide-react";
 import BirthdayCake from "@/components/BirthdayCake";
 import ChooseSurprise, { SurpriseSection } from "@/components/ChooseSurprise";
@@ -19,7 +20,7 @@ const getPreviewClient = () =>
   new URLSearchParams(window.location.search).get("preview") === "true";
 const getPreviewServer = () => false;
 
-type ExperienceStage = "countdown" | "finale" | "crossfade" | "web";
+type ExperienceStage = "countdown" | "zero" | "finale" | "crossfade" | "web";
 
 export default function BirthdayExperience() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
@@ -29,8 +30,7 @@ export default function BirthdayExperience() {
   const [activeSection, setActiveSection] = useState<SurpriseSection | "hub">(
     "hub"
   );
-  const crossfadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const finaleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const isPreview = useSyncExternalStore(
     subscribeNoop,
@@ -39,19 +39,45 @@ export default function BirthdayExperience() {
   );
 
   const clearTimers = () => {
-    if (crossfadeTimerRef.current) clearTimeout(crossfadeTimerRef.current);
-    if (finaleTimerRef.current) clearTimeout(finaleTimerRef.current);
+    timersRef.current.forEach((t) => clearTimeout(t));
+    timersRef.current = [];
   };
 
-  const startFinale = () => {
+  const triggerZeroSequence = () => {
     clearTimers();
-    setStageOverride("finale");
-    crossfadeTimerRef.current = setTimeout(() => {
+    // 1. Dramatic 00:00:00 pulse + shockwave rings
+    setStageOverride("zero");
+
+    // 2. Fireworks finale + golden "Hasya" name + confetti salvo
+    const tFinale = setTimeout(() => {
+      setStageOverride("finale");
+      confetti({
+        particleCount: 80,
+        angle: 60,
+        spread: 65,
+        origin: { x: 0, y: 0.85 },
+        colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
+      });
+      confetti({
+        particleCount: 80,
+        angle: 120,
+        spread: 65,
+        origin: { x: 1, y: 0.85 },
+        colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
+      });
+    }, 1350);
+
+    // 3. Smooth dreamy rose-gold glow crossfade into Choose the Surprise
+    const tCrossfade = setTimeout(() => {
       setStageOverride("crossfade");
-    }, 4600);
-    finaleTimerRef.current = setTimeout(() => {
+    }, 5800);
+
+    // 4. Fully settled on web hub
+    const tWeb = setTimeout(() => {
       setStageOverride("web");
-    }, 5600);
+    }, 6950);
+
+    timersRef.current = [tFinale, tCrossfade, tWeb];
   };
 
   useEffect(() => {
@@ -61,13 +87,28 @@ export default function BirthdayExperience() {
       if (next.isBirthdayToday) {
         setStageOverride((prev) => {
           if (prev === null) {
-            crossfadeTimerRef.current = setTimeout(() => {
-              setStageOverride("crossfade");
-            }, 4600);
-            finaleTimerRef.current = setTimeout(() => {
-              setStageOverride("web");
-            }, 5600);
-            return "finale";
+            timersRef.current.push(
+              setTimeout(() => {
+                setStageOverride("finale");
+                confetti({
+                  particleCount: 80,
+                  angle: 60,
+                  spread: 65,
+                  origin: { x: 0, y: 0.85 },
+                  colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
+                });
+                confetti({
+                  particleCount: 80,
+                  angle: 120,
+                  spread: 65,
+                  origin: { x: 1, y: 0.85 },
+                  colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
+                });
+              }, 1350),
+              setTimeout(() => setStageOverride("crossfade"), 5800),
+              setTimeout(() => setStageOverride("web"), 6950)
+            );
+            return "zero";
           }
           return prev;
         });
@@ -110,13 +151,13 @@ export default function BirthdayExperience() {
         </div>
       ) : null}
 
-      {/* Web Experience Layer (fades & zooms in smoothly during crossfade) */}
+      {/* Web Experience Layer (scales & fades in during crossfade) */}
       {showWebLayer ? (
         <main
           className={`relative z-10 transition-all duration-1000 ease-out ${
             currentStage === "crossfade"
-              ? "opacity-100 scale-100"
-              : "opacity-100 scale-100"
+              ? "scale-[1.03] opacity-100"
+              : "scale-100 opacity-100"
           }`}
         >
           {activeSection === "hub" ? (
@@ -146,24 +187,30 @@ export default function BirthdayExperience() {
       {/* Countdown & Fireworks Overlay (fades out smoothly during crossfade) */}
       {showCountdownLayer ? (
         <div
-          className={`fixed inset-0 z-20 transition-opacity duration-1000 ease-in-out ${
+          className={`fixed inset-0 z-20 transition-all duration-1000 ease-in-out ${
             currentStage === "crossfade"
-              ? "pointer-events-none opacity-0"
-              : "opacity-100"
+              ? "pointer-events-none scale-105 opacity-0"
+              : "scale-100 opacity-100"
           }`}
         >
           <CountdownHero
             timeLeft={timeLeft}
-            isFinalePlaying={
-              currentStage === "finale" || currentStage === "crossfade"
-            }
-            onSkipCountdown={startFinale}
+            phase={currentStage}
+            onPreviewTransition={triggerZeroSequence}
             onGoToWeb={() => {
               clearTimers();
               setStageOverride("web");
             }}
           />
         </div>
+      ) : null}
+
+      {/* Dreamy Rose-Gold Light Sweep during crossfade */}
+      {currentStage === "crossfade" ? (
+        <div
+          aria-hidden="true"
+          className="animate-flash-sweep pointer-events-none fixed inset-0 z-30 bg-[radial-gradient(circle_at_50%_50%,rgba(255,240,210,0.85)_0%,rgba(255,140,190,0.45)_45%,transparent_75%)]"
+        />
       ) : null}
 
       {currentStage === "web" ? <MusicPlayer /> : null}

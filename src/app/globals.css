@@ -192,3 +192,60 @@ body {
   transform-box: fill-box;
   transform-origin: center;
 }
+
+@keyframes zeroPulse {
+  0% {
+    transform: scale(0.92);
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(1.09);
+    filter: brightness(1.45) drop-shadow(0 0 28px rgba(251, 113, 133, 0.95));
+  }
+  60% {
+    transform: scale(1.02);
+    filter: brightness(1.25) drop-shadow(0 0 18px rgba(253, 224, 71, 0.75));
+  }
+  100% {
+    transform: scale(1.06);
+    filter: brightness(1.35) drop-shadow(0 0 24px rgba(251, 113, 133, 0.85));
+  }
+}
+
+.animate-zero-pulse {
+  animation: zeroPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shockwaveRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-shockwave {
+  animation: shockwaveRing 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flashSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.animate-flash-sweep {
+  animation: flashSweep 1.15s ease-out forwards;
+}

@@ -66,42 +66,78 @@ export function getSelangorCountdown(): TimeLeft {
   };
 }
 
+export type CountdownPhase = "countdown" | "zero" | "finale" | "crossfade";
+
 interface CountdownHeroProps {
   timeLeft: TimeLeft | null;
-  isFinalePlaying: boolean;
-  onSkipCountdown: () => void;
+  phase: CountdownPhase;
+  onPreviewTransition: () => void;
   onGoToWeb: () => void;
 }
 
 export default function CountdownHero({
   timeLeft,
-  isFinalePlaying,
-  onSkipCountdown,
+  phase,
+  onPreviewTransition,
   onGoToWeb,
 }: CountdownHeroProps) {
-  const daysStr = timeLeft ? String(timeLeft.days).padStart(2, "0") : "--";
-  const hoursStr = timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--";
-  const minutesStr = timeLeft
-    ? String(timeLeft.minutes).padStart(2, "0")
-    : "--";
-  const secondsStr = timeLeft
-    ? String(timeLeft.seconds).padStart(2, "0")
-    : "--";
+  const isZero = phase === "zero";
+  const isFinalePlaying = phase === "finale" || phase === "crossfade";
+
+  // Snap all digits to 00:00:00:00 during the "zero" dramatic moment
+  const daysStr = isZero
+    ? "00"
+    : timeLeft
+      ? String(timeLeft.days).padStart(2, "0")
+      : "--";
+  const hoursStr = isZero
+    ? "00"
+    : timeLeft
+      ? String(timeLeft.hours).padStart(2, "0")
+      : "--";
+  const minutesStr = isZero
+    ? "00"
+    : timeLeft
+      ? String(timeLeft.minutes).padStart(2, "0")
+      : "--";
+  const secondsStr = isZero
+    ? "00"
+    : timeLeft
+      ? String(timeLeft.seconds).padStart(2, "0")
+      : "--";
 
   return (
     <section className="relative mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center px-6 py-16 text-center">
       {/* Fireworks with Hasya finale trigger */}
       <SymbolFireworks finaleTrigger={isFinalePlaying} />
 
+      {/* Expanding Shockwave Rings when clock hits 00:00:00 */}
+      {isZero ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+        >
+          <span className="animate-shockwave absolute top-1/2 left-1/2 h-56 w-56 rounded-full border-2 border-rose-400/80 shadow-[0_0_40px_rgba(251,113,133,0.75)]" />
+          <span
+            className="animate-shockwave absolute top-1/2 left-1/2 h-56 w-56 rounded-full border border-amber-300/75"
+            style={{ animationDelay: "180ms" }}
+          />
+        </div>
+      ) : null}
+
+      {/* Dot-Matrix Countdown Container */}
       <div
         className={`relative z-10 flex flex-col items-center rounded-3xl px-8 py-6 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.72)_60%,transparent_100%)] transition-all duration-700 ease-out ${
           isFinalePlaying
-            ? "pointer-events-none scale-95 opacity-0"
-            : "scale-100 opacity-100"
+            ? "pointer-events-none scale-125 opacity-0 blur-md"
+            : "scale-100 opacity-100 blur-0"
         }`}
       >
-        {/* Pure Black Dot-Matrix Countdown */}
-        <div className="grid grid-cols-2 gap-6 sm:flex sm:items-center sm:justify-center sm:gap-4">
+        <div
+          className={`grid grid-cols-2 gap-6 sm:flex sm:items-center sm:justify-center sm:gap-4 ${
+            isZero ? "animate-zero-pulse" : ""
+          }`}
+        >
           <DotMatrixValue value={daysStr} label="Hari" dark />
           <div className="hidden sm:flex items-center pb-6">
             <DotMatrixChar char=":" dark />
@@ -117,19 +153,31 @@ export default function CountdownHero({
           <DotMatrixValue value={secondsStr} label="Detik" dark />
         </div>
 
-        {/* Plain Waiting Message */}
-        <p className="mt-8 text-xs tracking-wide text-zinc-400 sm:text-sm">
-          Tunggu sampai 22 Desember 00:00 waktu Selangor ya ✨
+        {/* Waiting Message OR It's Time Caption */}
+        <p
+          className={`mt-8 text-xs tracking-wide transition-colors duration-300 sm:text-sm ${
+            isZero
+              ? "font-semibold uppercase tracking-[0.22em] text-amber-200 drop-shadow-[0_0_16px_rgba(253,224,71,0.7)]"
+              : "text-zinc-400"
+          }`}
+        >
+          {isZero
+            ? "It’s 22 December • 00:00 MYT ✨"
+            : "Tunggu sampai 22 Desember 00:00 waktu Selangor ya ✨"}
         </p>
 
-        {/* 2 Action Buttons */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        {/* 2 Action Buttons (hidden during 00:00:00 pulse) */}
+        <div
+          className={`mt-7 flex flex-wrap items-center justify-center gap-3 transition-opacity duration-300 ${
+            isZero ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+        >
           <button
             type="button"
-            onClick={onSkipCountdown}
+            onClick={onPreviewTransition}
             className="rounded-full border border-rose-400/50 bg-rose-500/20 px-5 py-2.5 text-xs font-semibold text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/35 active:scale-95 cursor-pointer"
           >
-            Skip Countdown ✨
+            Preview 00:00:00 ✨
           </button>
           <button
             type="button"
@@ -140,6 +188,18 @@ export default function CountdownHero({
           </button>
         </div>
       </div>
+
+      {/* Soft Script Greeting below "Hasya" firework during finale */}
+      {phase === "finale" ? (
+        <div
+          className="animate-fade-up-bloom pointer-events-none fixed inset-x-0 bottom-[16vh] z-20 px-6 text-center"
+          style={{ animationDelay: "1200ms" }}
+        >
+          <p className="font-script text-4xl text-amber-100 drop-shadow-[0_0_24px_rgba(255,190,140,0.8)] sm:text-6xl">
+            Happy Birthday, {birthdayConfig.recipientName}! ✨
+          </p>
+        </div>
+      ) : null}
     </section>
   );
 }
