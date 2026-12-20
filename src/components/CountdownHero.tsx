@@ -71,15 +71,11 @@ export type CountdownPhase = "countdown" | "zero" | "finale" | "crossfade";
 interface CountdownHeroProps {
   timeLeft: TimeLeft | null;
   phase: CountdownPhase;
-  onPreviewTransition: () => void;
-  onGoToWeb: () => void;
 }
 
 export default function CountdownHero({
   timeLeft,
   phase,
-  onPreviewTransition,
-  onGoToWeb,
 }: CountdownHeroProps) {
   const isZero = phase === "zero";
   const isFinalePlaying = phase === "finale" || phase === "crossfade";
@@ -165,28 +161,6 @@ export default function CountdownHero({
             ? "It’s 22 December • 00:00 MYT ✨"
             : "di tunggu ya sayang"}
         </p>
-
-        {/* 2 Action Buttons (hidden during 00:00:00 pulse) */}
-        <div
-          className={`mt-7 flex flex-wrap items-center justify-center gap-3 transition-opacity duration-300 ${
-            isZero ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
-        >
-          <button
-            type="button"
-            onClick={onPreviewTransition}
-            className="rounded-full border border-rose-400/50 bg-rose-500/20 px-5 py-2.5 text-xs font-semibold text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/35 active:scale-95 cursor-pointer"
-          >
-            Preview 00:00:00 ✨
-          </button>
-          <button
-            type="button"
-            onClick={onGoToWeb}
-            className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-white/40 hover:bg-white/20 active:scale-95 cursor-pointer"
-          >
-            Langsung ke Web →
-          </button>
-        </div>
       </div>
 
       {/* Soft Script Greeting below "Hasya" firework during finale */}

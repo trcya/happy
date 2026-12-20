@@ -43,43 +43,6 @@ export default function BirthdayExperience() {
     timersRef.current = [];
   };
 
-  const triggerZeroSequence = () => {
-    clearTimers();
-    // 1. Dramatic 00:00:00 pulse + shockwave rings
-    setStageOverride("zero");
-
-    // 2. Fireworks finale + golden "Hasya" name + confetti salvo
-    const tFinale = setTimeout(() => {
-      setStageOverride("finale");
-      confetti({
-        particleCount: 80,
-        angle: 60,
-        spread: 65,
-        origin: { x: 0, y: 0.85 },
-        colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
-      });
-      confetti({
-        particleCount: 80,
-        angle: 120,
-        spread: 65,
-        origin: { x: 1, y: 0.85 },
-        colors: ["#ff4d6d", "#ffd166", "#fbcfe8", "#ffffff"],
-      });
-    }, 1350);
-
-    // 3. Smooth dreamy rose-gold glow crossfade into Choose the Surprise
-    const tCrossfade = setTimeout(() => {
-      setStageOverride("crossfade");
-    }, 5800);
-
-    // 4. Fully settled on web hub
-    const tWeb = setTimeout(() => {
-      setStageOverride("web");
-    }, 6950);
-
-    timersRef.current = [tFinale, tCrossfade, tWeb];
-  };
-
   useEffect(() => {
     const update = () => {
       const next = getSelangorCountdown();
@@ -196,11 +159,6 @@ export default function BirthdayExperience() {
           <CountdownHero
             timeLeft={timeLeft}
             phase={currentStage}
-            onPreviewTransition={triggerZeroSequence}
-            onGoToWeb={() => {
-              clearTimers();
-              setStageOverride("web");
-            }}
           />
         </div>
       ) : null}
