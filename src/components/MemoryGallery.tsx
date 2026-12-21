@@ -35,13 +35,6 @@ export default function MemoryGallery() {
 
       {/* Section 1: Hasya Instax Strip (4-column neat portrait grid) */}
       <div className="mt-10">
-          <div className="mb-5 flex items-center gap-2">
-            <span className="text-lg">🌸</span>
-            <h3 className="font-serif text-xl font-bold text-[#3D2430]">
-              {birthdayConfig.recipientName}&apos;s Gallery
-            </h3>
-          </div>
-
           <div className="grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
             {hasyaPhotos.map((photo) => (
               <button
@@ -71,13 +64,6 @@ export default function MemoryGallery() {
 
       {/* Section 2: Roblox Dates (3-column cute mini-window landscape grid) */}
       <div className="mt-14">
-          <div className="mb-5 flex items-center gap-2">
-            <span className="text-lg">🎮</span>
-            <h3 className="font-serif text-xl font-bold text-[#3D2430]">
-              Mabar Roblox Bareng
-            </h3>
-          </div>
-
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {robloxPhotos.map((photo) => (
               <button
