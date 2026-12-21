@@ -33,7 +33,7 @@ export const birthdayConfig = {
   recipientName: "Hasya",
   recipientFullName: "Hasya",
   senderName: "David",
-  age: 22,
+  age: 17,
   birthdayDate: "22 Desember",
 
   couple: {
