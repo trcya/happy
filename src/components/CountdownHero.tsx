@@ -16,24 +16,8 @@ export interface TimeLeft {
 
 export function getSelangorCountdown(): TimeLeft {
   const nowMs = Date.now();
-  const { targetMonth, targetDay, timezoneOffset } = birthdayConfig.countdown;
-
-  // Shift UTC by +8 hours to inspect current calendar date in Selangor, Malaysia
-  const mytNow = new Date(nowMs + 8 * 60 * 60 * 1000);
-  const currentYear = mytNow.getUTCFullYear();
-  const currentMonth = mytNow.getUTCMonth() + 1;
-  const currentDay = mytNow.getUTCDate();
-
-  const isBirthdayToday =
-    currentMonth === targetMonth && currentDay === targetDay;
-
-  let targetYear = currentYear;
-  if (
-    currentMonth > targetMonth ||
-    (currentMonth === targetMonth && currentDay > targetDay)
-  ) {
-    targetYear = currentYear + 1;
-  }
+  const { targetYear, targetMonth, targetDay, timezoneOffset } =
+    birthdayConfig.countdown;
 
   const mm = String(targetMonth).padStart(2, "0");
   const dd = String(targetDay).padStart(2, "0");
@@ -41,6 +25,8 @@ export function getSelangorCountdown(): TimeLeft {
     `${targetYear}-${mm}-${dd}T00:00:00${timezoneOffset}`
   );
 
+  // Stays unlocked permanently once Dec 22, 2026 00:00 MYT has passed
+  const isBirthdayToday = nowMs >= targetMs;
   const diff = Math.max(0, targetMs - nowMs);
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);

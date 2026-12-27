@@ -51,6 +51,7 @@ export const birthdayConfig = {
   countdown: {
     // Ubah ke true jika ingin melewati countdown langsung ke Choose the Surprise
     demoFinished: false,
+    targetYear: 2026,
     targetMonth: 12, // Desember
     targetDay: 22, // Tanggal 22
     timezoneOffset: "+08:00", // Selangor, Malaysia (MYT / UTC+8)
